@@ -1,0 +1,12 @@
+smart OK
+200 BPM; phase 0.07; confidence 1
+150 BPM; phase 0.07; confidence 1
+120 BPM; phase 0.07; confidence 1
+80 BPM; phase 0.07; confidence 1
+60 BPM; phase 0.07; confidence 1
+acoustic OK
+cache OK
+rank OK
+beatsync OK
+recovery OK
+strict OK

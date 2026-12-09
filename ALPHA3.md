@@ -1,0 +1,2 @@
+# Alpha 3 — preparación de integración
+Se corrige la lectura de acoustic_v2 en Main.cpp, incluyendo fase y confianza de fase. Se añade una envolvente de recuperación suave de tempo, independiente del audio. No está conectada al reproductor. La duración es un parámetro, sin valor por defecto. Signalsmith Stretch fue autorizado pero no se pudo descargar en este entorno (DNS de GitHub inaccesible). No se ha incorporado ni probado el procesamiento de audio, compensación de latencia o sincronización efectiva. Se conserva el fundido convencional. No compilar como versión final.

@@ -1,0 +1,4 @@
+# Fase 6 — componente experimental
+Se conserva el proyecto anterior sin cambios en su interfaz ni motor de audio. SmartLink.h añade un componente independiente de selección por BPM y similitud coseno de vectores rítmicos. No extrae esos vectores del audio, no está conectado a la interfaz ni reproduce automáticamente. Los pesos 45/55 son provisionales y requieren autorización y calibración. No incluye tonalidad ni energía en la puntuación. La prueba usa datos sintéticos, no canciones reales.
+Prueba ejecutada con compilador C++17 en Linux: `c++ -std=c++17 Tests/smart.cpp -o smart_test && ./smart_test` (cuatro aserciones superadas).
+Pendientes: compilación JUCE en Mac y Windows, análisis acústico real, integración de selección y reproducción, pruebas de 20 mil pistas. No se agrega escaneo automático ni se adopta un calendario de versiones.

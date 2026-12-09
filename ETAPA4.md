@@ -1,0 +1,2 @@
+# Etapa 4
+Importacion recursiva en hilo separado, filtro por extensiones registradas en JUCE, SQLite INSERT OR IGNORE por ruta, lotes de 250, cancelacion y contadores. No sigue enlaces simbolicos. La cancelacion conserva registros ya insertados. No verifica contenido ni detecta duplicados por huella. No se ha compilado la interfaz JUCE ni probado una biblioteca real de 20 000 pistas. Los archivos nuevos requieren ejecutar Analizar biblioteca. No se modifica el repositorio remoto.

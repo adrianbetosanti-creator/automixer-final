@@ -1,0 +1,2 @@
+# Alpha 6
+Formas de onda reales mediante JUCE AudioThumbnail, con cache de ocho entradas y lectura asíncrona. Se muestran hasta tres alternativas clasificadas respecto a la pista actual; Priorizar 2a permite promover la primera alternativa. No es una cola secuencial garantizada: se recalcula tras cada transición. Sin nuevas dependencias. Pendiente compilación JUCE, género, sincronización efectiva y pruebas reales.
