@@ -1,0 +1,59 @@
+name: Compilar AUTOMIXER 0.3
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+      - run: cmake --build build --config Release --parallel 2
+      - run: |
+          clang++ -std=c++17 Tests/smart.cpp -o smart-test
+          ./smart-test
+          clang++ -std=c++17 Tests/acoustic.cpp -o acoustic-test
+          ./acoustic-test
+          clang++ -std=c++17 Tests/cache.cpp -lsqlite3 -o cache-test
+          ./cache-test
+          for test in rank beatsync recovery strict; do
+            clang++ -std=c++17 Tests/$test.cpp -o "$test-test"
+            "./$test-test"
+          done
+          ditto -c -k --keepParent build/AUTOMIXER_artefacts/Release/AUTOMIXER.app AUTOMIXER-Mac-Intel.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AUTOMIXER-03-Mac-Intel
+          path: AUTOMIXER-Mac-Intel.zip
+          if-no-files-found: error
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: vcpkg install sqlite3:x64-windows-static
+      - shell: pwsh
+        run: cmake -S . -B build -A x64 "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+      - run: cmake --build build --config Release --parallel 2
+      - uses: ilammy/msvc-dev-cmd@v1
+      - shell: pwsh
+        run: |
+          foreach ($test in @('smart','acoustic','rank','beatsync','recovery','strict')) {
+            cl /nologo /EHsc /std:c++17 "Tests/$test.cpp" "/Fe:$test-test.exe"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & "./$test-test.exe"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $sqlite = "$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows-static"
+          cl /nologo /EHsc /MT /std:c++17 "/I$sqlite/include" Tests/cache.cpp "/Fe:cache-test.exe" /link "/LIBPATH:$sqlite/lib" sqlite3.lib
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./cache-test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AUTOMIXER-03-Windows-x64
+          path: build/AUTOMIXER_artefacts/Release/AUTOMIXER.exe
+          if-no-files-found: error
